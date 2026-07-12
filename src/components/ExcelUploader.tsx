@@ -35,9 +35,10 @@ export default function ExcelUploader({ onUploaded, teammates }: ExcelUploaderPr
         // Auto format Status (new -> Warming)
         let rawStatus = (row.Status || 'Warming').toString().trim().toLowerCase();
         let stat = 'Warming';
-        if (rawStatus.includes('active')) stat = 'Active';
-        if (rawStatus.includes('pivot')) stat = 'Pivot';
-        if (rawStatus.includes('nurture')) stat = 'Nurture';
+        if (rawStatus === 'active') stat = 'Active';
+        if (rawStatus === 'pivot') stat = 'Pivot';
+        if (rawStatus === 'nurture') stat = 'Nurture';
+        if (rawStatus === 'prospect') stat = 'Prospect';
 
         return {
           name: row.Name || 'Unknown',

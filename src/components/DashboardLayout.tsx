@@ -7,8 +7,9 @@ import ListView from './ListView';
 import ProfileDrawer from './ProfileDrawer';
 import AddProspectModal from './AddProspectModal';
 import ExcelUploader from './ExcelUploader';
+import SettingsModal from './SettingsModal';
 import { supabase } from '@/lib/supabase';
-import { LayoutList, LayoutDashboard } from 'lucide-react';
+import { LayoutList, LayoutDashboard, Settings } from 'lucide-react';
 
 export default function DashboardLayout() {
   const [activeTab, setActiveTab] = useState<'home' | 'full'>('home');
@@ -24,6 +25,7 @@ export default function DashboardLayout() {
   const [prospects, setProspects] = useState<Prospect[]>([]);
   const [teammates, setTeammates] = useState<any[]>([]);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
 
   async function fetchData() {
     const { data: tmData } = await supabase.from('teammates').select('*');
@@ -96,6 +98,21 @@ export default function DashboardLayout() {
     }
   }
 
+  async function handleDeleteProspect(id: string) {
+    // Optimistic delete
+    setProspects(prev => prev.filter(p => p.id !== id));
+    if (selectedProspectId === id) setSelectedProspectId(null);
+    
+    try {
+      await supabase.from('prospect_assignments').delete().eq('prospect_id', id);
+      await supabase.from('interaction_logs').delete().eq('prospect_id', id);
+      await supabase.from('prospects').delete().eq('id', id);
+    } catch (e) {
+      console.error("Failed to delete prospect", e);
+      fetchData(); // revert
+    }
+  }
+
   let displayProspects = prospects.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
   if (filterPriority) displayProspects = displayProspects.filter(p => p.priority === filterPriority);
   if (filterStatus) displayProspects = displayProspects.filter(p => p.status === filterStatus);
@@ -149,6 +166,12 @@ export default function DashboardLayout() {
             className="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-md text-sm font-semibold transition-colors shadow-sm"
           >
             New Prospect
+          </button>
+          <button 
+            onClick={() => setIsSettingsModalOpen(true)}
+            className="p-2 ml-2 text-gray-500 hover:text-white hover:bg-gray-800 rounded-md transition-colors"
+          >
+            <Settings className="w-5 h-5" />
           </button>
         </div>
       </header>
@@ -210,6 +233,7 @@ export default function DashboardLayout() {
                     selectedProspectId={selectedProspectId}
                     onSelectProspect={setSelectedProspectId}
                     onUpdateProspect={handleInlineUpdate}
+                    onDeleteProspect={handleDeleteProspect}
                     isDrawerOpen={!!selectedProspectId}
                   />
                 </div>
@@ -248,6 +272,7 @@ export default function DashboardLayout() {
                        selectedProspectId={selectedProspectId}
                        onSelectProspect={setSelectedProspectId}
                        onUpdateProspect={handleInlineUpdate}
+                       onDeleteProspect={handleDeleteProspect}
                        isDrawerOpen={!!selectedProspectId}
                      />
                   </div>
@@ -280,6 +305,15 @@ export default function DashboardLayout() {
 
         {isAddModalOpen && (
           <AddProspectModal onClose={() => setIsAddModalOpen(false)} onAdded={fetchData} />
+        )}
+
+        {isSettingsModalOpen && (
+          <SettingsModal 
+            onClose={() => setIsSettingsModalOpen(false)} 
+            teammates={teammates} 
+            onTeammatesChanged={fetchData} 
+            onDataChanged={() => { fetchData(); setSelectedProspectId(null); }} 
+          />
         )}
       </main>
     </div>

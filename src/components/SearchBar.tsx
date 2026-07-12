@@ -44,21 +44,22 @@ export default function SearchBar(props: SearchBarProps) {
           <div className="flex items-center gap-2">
             <span className="text-xs text-gray-500 uppercase font-semibold">Priority</span>
             <select value={props.filterPriority} onChange={(e) => props.setFilterPriority(e.target.value)} className="bg-transparent border border-gray-800 text-sm text-gray-300 rounded p-1.5 outline-none">
-              <option value="">All Priorities</option>
-              <option value="HIGH">High</option>
-              <option value="MEDIUM">Medium</option>
-              <option value="LOW">Low</option>
+              <option value="" className="bg-[#111]">All Priorities</option>
+              <option value="HIGH" className="bg-[#111]">High</option>
+              <option value="MEDIUM" className="bg-[#111]">Medium</option>
+              <option value="LOW" className="bg-[#111]">Low</option>
             </select>
           </div>
           
           <div className="flex items-center gap-2">
             <span className="text-xs text-gray-500 uppercase font-semibold">Status</span>
             <select value={props.filterStatus} onChange={(e) => props.setFilterStatus(e.target.value)} className="bg-transparent border border-gray-800 text-sm text-gray-300 rounded p-1.5 outline-none">
-              <option value="">All Statuses</option>
-              <option value="Warming">Warming</option>
-              <option value="Active">Active</option>
-              <option value="Pivot">Pivot</option>
-              <option value="Nurture">Nurture</option>
+              <option value="" className="bg-[#111]">All Statuses</option>
+              <option value="Prospect" className="bg-[#111]">Prospect</option>
+              <option value="Warming" className="bg-[#111]">Warming</option>
+              <option value="Active" className="bg-[#111]">Active</option>
+              <option value="Pivot" className="bg-[#111]">Pivot</option>
+              <option value="Nurture" className="bg-[#111]">Nurture</option>
             </select>
           </div>
 

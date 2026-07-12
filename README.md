@@ -10,8 +10,12 @@ A lightning-fast, sleek, and highly efficient CRM dashboard built for managing L
 - **Jira-Style Inline Editing**: Edit prospect names, LinkedIn URLs, priorities, and statuses directly from the list view with smart confirmation dialogues.
 - **Dynamic Data Table**: The list view automatically collapses unnecessary columns to save space when the side pane is opened.
 - **Excel Bulk Import**: Upload `.xlsx` or `.csv` files to instantly bulk-insert hundreds of prospects. Built-in auto-formatting ensures data conforms to strict database constraints.
+- **Settings Hub & Data Management**: Dedicated settings modal to handle full JSON database backups, data restoration, and safe "Wipe All Data" functionality with automatic backups.
+- **Team Management**: Add and remove teammates dynamically. Removing a teammate securely unassigns all their prospects instantly.
+- **Interaction Logging & Bump at Scale**: Track the `last_interacted` timestamp for prospects with a lightning-fast 'Zap' (⚡) action to instantly log new interactions.
+- **Sleek Inline Confirmations**: Contextual inline popovers seamlessly replace intrusive browser alerts for editing and deleting.
 - **Advanced Filtering & Sorting**: Robust filter popovers allow you to sort and isolate prospects by team member, priority, and status instantly.
-- **Visual Hierarchy**: Tasteful color hues and accents categorize prospects by High (Rose), Medium (Amber), and Low (Emerald) priority.
+- **Visual Hierarchy**: Tasteful color hues and accents categorize prospects by High (Rose), Medium (Amber), and Low (Emerald) priority, alongside completely dynamic assignment colors.
 
 ## Tech Stack
 
@@ -56,4 +60,4 @@ docker-compose up --build -d
 ## Database Schema Constraints
 The Supabase database utilizes strict Check Constraints to ensure data integrity:
 - **Priority**: Must be exactly `HIGH`, `MEDIUM`, or `LOW`.
-- **Status**: Must be exactly `Warming`, `Active`, `Pivot`, or `Nurture`.
+- **Status**: Must be exactly `Prospect`, `Warming`, `Active`, `Pivot`, or `Nurture`.

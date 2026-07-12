@@ -71,6 +71,7 @@ export default function PriorityMatrix({ prospects, teammates, onSelectProspect,
                       onChange={(e) => onUpdateProspect(prospect.id, { status: e.target.value })} 
                       className="bg-transparent border border-gray-700/50 text-gray-400 text-[10px] rounded p-1 outline-none hover:bg-gray-800 transition-colors cursor-pointer"
                     >
+                      <option value="Prospect">Prospect</option>
                       <option value="Warming">Warming</option>
                       <option value="Active">Active</option>
                       <option value="Pivot">Pivot</option>

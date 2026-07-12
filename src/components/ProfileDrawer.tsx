@@ -59,6 +59,7 @@ export default function ProfileDrawer({ prospect, onClose, onProspectUpdated, te
     if (isEditMode) {
       updates.name = editName;
       updates.linkedin_url = editUrl;
+      setIsEditMode(false);
     }
 
     await supabase.from('prospects').update(updates).eq('id', prospect!.id);
@@ -76,7 +77,6 @@ export default function ProfileDrawer({ prospect, onClose, onProspectUpdated, te
     }
 
     setIsSaving(false);
-    setIsEditMode(false);
     onProspectUpdated();
     fetchLogs(prospect!.id);
   }
@@ -106,8 +106,13 @@ export default function ProfileDrawer({ prospect, onClose, onProspectUpdated, te
                   onChange={e => setEditUrl(e.target.value)} 
                   className="w-full bg-[#111] border border-gray-800 rounded p-2 text-indigo-400 text-sm outline-none focus:border-gray-600"
                 />
-                <div className="flex gap-2">
-                  <button onClick={() => setIsEditMode(false)} className="text-xs text-gray-400 hover:text-white px-2 py-1 rounded bg-gray-800">Cancel</button>
+                <div className="flex justify-end gap-3 mt-3">
+                  <button onClick={() => { setIsEditMode(false); setEditName(prospect.name); setEditUrl(prospect.linkedin_url); }} className="p-2 rounded text-gray-400 hover:bg-gray-800 hover:text-white transition-colors" title="Cancel">
+                    <X className="w-5 h-5"/>
+                  </button>
+                  <button onClick={handleSave} className="p-2 rounded bg-indigo-600 text-white hover:bg-indigo-500 transition-colors" title="Confirm and Save">
+                    <Check className="w-5 h-5"/>
+                  </button>
                 </div>
               </div>
             ) : (
@@ -146,6 +151,7 @@ export default function ProfileDrawer({ prospect, onClose, onProspectUpdated, te
               onChange={(e) => setStatus(e.target.value as Prospect['status'])}
               className="w-full bg-transparent border border-gray-800 text-gray-300 text-xs rounded p-2 outline-none transition-all hover:bg-gray-900"
             >
+              <option value="Prospect">Prospect</option>
               <option value="Warming">Warming</option>
               <option value="Active">Active</option>
               <option value="Pivot">Pivot</option>

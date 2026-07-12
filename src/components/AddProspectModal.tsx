@@ -94,6 +94,7 @@ export default function AddProspectModal({ onClose, onAdded }: AddProspectModalP
                 value={status} onChange={e => setStatus(e.target.value)}
                 className="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
               >
+                <option value="Prospect">Prospect</option>
                 <option value="Warming">Warming</option>
                 <option value="Active">Active</option>
                 <option value="Pivot">Pivot</option>
