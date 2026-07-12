@@ -7,7 +7,7 @@ A lightning-fast, sleek, and highly efficient CRM dashboard built for managing L
 - **Split-Pane Master-Detail Layout**: Work on the data table and view individual prospect profiles side-by-side without overlapping windows.
 - **Optimistic UI Updates**: All priority, status, and assignee changes happen instantaneously (0ms delay) on the front-end while syncing realtime with the database.
 - **Real-time Synchronization**: Built with Supabase real-time WebSockets, changes made by you are instantly reflected across all team members' devices.
-- **Jira-Style Inline Editing**: Edit prospect names, LinkedIn URLs, priorities, and statuses directly from the list view with smart confirmation dialogues.
+- **Inline Editing**: Edit prospect names, LinkedIn URLs, priorities, and statuses directly from the list view with smart confirmation dialogues.
 - **Dynamic Data Table**: The list view automatically collapses unnecessary columns to save space when the side pane is opened.
 - **Excel Bulk Import**: Upload `.xlsx` or `.csv` files to instantly bulk-insert hundreds of prospects. Built-in auto-formatting ensures data conforms to strict database constraints.
 - **Settings Hub & Data Management**: Dedicated settings modal to handle full JSON database backups, data restoration, and safe "Wipe All Data" functionality with automatic backups.
