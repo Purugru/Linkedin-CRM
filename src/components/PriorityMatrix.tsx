@@ -76,6 +76,7 @@ export default function PriorityMatrix({ prospects, teammates, onSelectProspect,
                       <option value="Active">Active</option>
                       <option value="Pivot">Pivot</option>
                       <option value="Nurture">Nurture</option>
+                      <option value="Failed">Failed</option>
                     </select>
 
                     <select 

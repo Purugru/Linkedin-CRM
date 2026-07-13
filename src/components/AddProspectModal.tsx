@@ -99,6 +99,7 @@ export default function AddProspectModal({ onClose, onAdded }: AddProspectModalP
                 <option value="Active">Active</option>
                 <option value="Pivot">Pivot</option>
                 <option value="Nurture">Nurture</option>
+                <option value="Failed">Failed</option>
               </select>
             </div>
           </div>

@@ -60,6 +60,7 @@ export default function SearchBar(props: SearchBarProps) {
               <option value="Active" className="bg-[#111]">Active</option>
               <option value="Pivot" className="bg-[#111]">Pivot</option>
               <option value="Nurture" className="bg-[#111]">Nurture</option>
+              <option value="Failed" className="bg-[#111]">Failed</option>
             </select>
           </div>
 

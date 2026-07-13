@@ -156,6 +156,7 @@ export default function ProfileDrawer({ prospect, onClose, onProspectUpdated, te
               <option value="Active">Active</option>
               <option value="Pivot">Pivot</option>
               <option value="Nurture">Nurture</option>
+              <option value="Failed">Failed</option>
             </select>
           </div>
         </div>

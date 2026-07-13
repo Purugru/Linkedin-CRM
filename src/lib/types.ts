@@ -3,7 +3,7 @@ export interface Prospect {
   name: string;
   linkedin_url: string;
   priority: 'HIGH' | 'MEDIUM' | 'LOW';
-  status: 'Prospect' | 'Warming' | 'Active' | 'Pivot' | 'Nurture';
+  status: 'Prospect' | 'Warming' | 'Active' | 'Pivot' | 'Nurture' | 'Failed';
   current_notes: string;
   prospect_assignments?: any[];
   last_interacted?: string;

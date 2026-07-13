@@ -60,4 +60,13 @@ docker-compose up --build -d
 ## Database Schema Constraints
 The Supabase database utilizes strict Check Constraints to ensure data integrity:
 - **Priority**: Must be exactly `HIGH`, `MEDIUM`, or `LOW`.
-- **Status**: Must be exactly `Prospect`, `Warming`, `Active`, `Pivot`, or `Nurture`.
+- **Status**: Must be exactly `Prospect`, `Warming`, `Active`, `Pivot`, `Nurture`, or `Failed`.
+
+## Status Guide
+Understanding the standard progression of a prospect:
+- **Prospect**: New prospect, not communicated with yet.
+- **Warming**: Communications have started.
+- **Active**: Connected on LinkedIn.
+- **Pivot**: Put on the back burner.
+- **Nurture**: Successful connection / ongoing relationship.
+- **Failed**: Prospect connections failed before getting active.

@@ -58,6 +58,7 @@ export default function ListView({ prospects, teammates, onSelectProspect, onUpd
       case 'Active': return 'bg-emerald-950/40 text-emerald-400 border-emerald-900/50';
       case 'Pivot': return 'bg-indigo-950/40 text-indigo-400 border-indigo-900/50';
       case 'Nurture': return 'bg-fuchsia-950/40 text-fuchsia-400 border-fuchsia-900/50';
+      case 'Failed': return 'bg-slate-950/40 text-slate-400 border-slate-900/50';
       default: return 'bg-transparent text-gray-300 border-transparent hover:border-gray-700';
     }
   };
@@ -233,6 +234,7 @@ export default function ListView({ prospects, teammates, onSelectProspect, onUpd
                       <option value="Active" className="bg-[#111] text-emerald-400">Active</option>
                       <option value="Pivot" className="bg-[#111] text-indigo-400">Pivot</option>
                       <option value="Nurture" className="bg-[#111] text-fuchsia-400">Nurture</option>
+                      <option value="Failed" className="bg-[#111] text-slate-400">Failed</option>
                     </select>
                   </td>
 

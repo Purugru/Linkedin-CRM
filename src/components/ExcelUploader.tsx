@@ -39,6 +39,7 @@ export default function ExcelUploader({ onUploaded, teammates }: ExcelUploaderPr
         if (rawStatus === 'pivot') stat = 'Pivot';
         if (rawStatus === 'nurture') stat = 'Nurture';
         if (rawStatus === 'prospect') stat = 'Prospect';
+        if (rawStatus === 'failed') stat = 'Failed';
 
         return {
           name: row.Name || 'Unknown',
